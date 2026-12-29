@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Işıltılı Makyaj Stüdyosu ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Pacifico -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #f3e8ff 50%, #fef3c7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-title {
+      font-family: 'Pacifico', cursive;
+    }
+    /* Custom scrollbar for vanity panel */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #f9a8d4;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #f472b6;
+    }
+
+    /* Sparkle burst animation */
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(180deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx) * 1.4), calc(var(--ty) * 1.4 - 20px)) scale(0.2) rotate(360deg);
+      }
+    }
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: floatUpFade 0.8s ease-out forwards;
+    }
+
+    /* Cute mirror glow */
+    .mirror-frame {
+      box-shadow:
+        0 20px 40px -10px rgba(236, 72, 153, 0.25),
+        inset 0 0 25px rgba(255, 255, 255, 0.9);
+      background: radial-gradient(circle at 30% 20%, #ffffff 0%, #fff1f5 55%, #f5f3ff 100%);
+    }
+
+    /* Button bubble hover */
+    .btn-glossy {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-glossy:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .btn-glossy:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Polaroid modal animation */
+    @keyframes popIn {
+      0% { transform: scale(0.75) rotate(-4deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .polaroid-animate {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="text-purple-950 selection:bg-pink-300 selection:text-white">
+
+  <!-- Decorative background floating icons -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden opacity-40 z-0">
+    <span class="absolute top-8 left-8 text-3xl animate-bounce" style="animation-duration: 3.5s;">💖</span>
+    <span class="absolute top-24 right-12 text-2xl animate-pulse" style="animation-duration: 2.5s;">✨</span>
+    <span class="absolute bottom-16 left-12 text-2xl animate-bounce" style="animation-duration: 4s;">🌸</span>
+    <span class="absolute bottom-24 right-16 text-3xl animate-pulse" style="animation-duration: 3s;">👑</span>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-white/75 backdrop-blur-md px-5 py-3 rounded-3xl shadow-sm border-2 border-white">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-400 to-purple-400 flex items-center justify-center text-white text-2xl shadow-md">
+          ✨
+        </div>
+        <div>
+          <h1 class="font-title text-2xl sm:text-3xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 bg-clip-text text-transparent leading-tight">
+            Işıltılı Makyaj Stüdyosu
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold text-pink-500">Kendi harika tarzını yarat! 💕</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-randomize" class="btn-glossy flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-400 text-amber-950 font-bold text-sm shadow-md border-2 border-white cursor-pointer">
+          <span>🎲</span> Sürpriz Yap
+        </button>
+        <button id="btn-reset" class="btn-glossy flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-pink-600 font-bold text-sm shadow-md border-2 border-pink-200 hover:bg-pink-50 cursor-pointer">
+          <span>🧼</span> Temizle
+        </button>
+        <button id="btn-snapshot" class="btn-glossy flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 text-white font-bold text-sm shadow-md border-2 border-white cursor-pointer">
+          <span>📸</span> Fotoğraf Çek
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout: Mirror + Vanity Panel -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-start">
+      
+      <!-- Left: Character Mirror Canvas -->
+      <section class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-md mirror-frame rounded-[2.5rem] p-4 sm:p-5 border-[6px] border-pink-200 relative">
+          <!-- Cute mirror top bow -->
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 text-4xl drop-shadow-md select-none">🎀</div>
+          
+          <!-- Small mirror lights -->
+          <div class="flex justify-between px-4 mb-1 opacity-80">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"></span>
+          </div>
+
+          <!-- SVG Portrait Container -->
+          <div class="w-full aspect-[4/5] rounded-[2rem] overflow-hidden bg-gradient-to-b from-pink-50/90 via-white to-purple-50/90 flex items-center justify-center border-2 border-white shadow-inner">
+            <svg id="character-svg" viewBox="0 0 400 500" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Soft skin blush radial gradient -->
+                <radialGradient id="blush-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0" />
+                </radialGradient>
+                <!-- Lip gloss gradient -->
+                <linearGradient id="gloss-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <!-- Gold tiara gradient -->
+                <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#fde047" />
+                </linearGradient>
+                <!-- Subtle face shadow -->
+                <radialGradient id="face-highlight" cx="50%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.06" />
+                </radialGradient>
+                <!-- Background sparkles pattern inside portrait -->
+                <radialGradient id="bg-halo" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="70%" stop-color="#fce7f3" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#f3e8ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft Portrait Halo -->
+              <circle cx="200" cy="230" r="190" fill="url(#bg-halo)" />
+
+              <!-- Hair Back Layer -->
+              <g id="layer-hair-back"></g>
+
+              <!-- Neck & Shoulders -->
+              <g id="layer-body">
+                <!-- Shoulders -->
+                <path id="body-shoulders" d="M 90 500 C 95 425, 130 398, 168 388 L 232 388 C 270 398, 305 425, 310 500 Z" fill="#f7cfb8" />
+                <!-- Cute Pastel Top / Dress -->
+                <path d="M 98 500 C 106 435, 136 410, 164 405 C 180 432, 220 432, 236 405 C 264 410, 294 435, 302 500 Z" fill="#f472b6" />
+                <path d="M 164 405 C 180 432, 220 432, 236 405" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round" />
+                <path d="M 140 460 Q 200 480 260 460" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+                <!-- Neck -->
+                <path id="body-neck" d="M 168 330 L 168 395 C 168 418, 232 418, 232 395 L 232 330 Z" fill="#f7cfb8" />
+                <!-- Neck Shadow -->
+                <path d="M 168 340 C 185 362, 215 362, 232 340 L 232 355 C 215 375, 185 375, 168 355 Z" fill="#000000" fill-opacity="0.08" />
+              </g>
+
+              <!-- Necklace Layer -->
+              <g id="layer-necklace"></g>
+
+              <!-- Ears -->
+              <g id="layer-ears">
+                <ellipse id="ear-left" cx="102" cy="242" rx="18" ry="26" fill="#f7cfb8" />
+                <ellipse id="ear-right" cx="298" cy="242" rx="18" ry="26" fill="#f7cfb8" />
+                <path d="M 99 232 C 94 238, 94 248, 102 252" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M 301 232 C 306 238, 306 248, 298 252" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Earrings Layer -->
+              <g id="layer-earrings"></g>
+
+              <!-- Face Base -->
+              <g id="layer-face">
+                <path id="face-shape" d="M 105 225 C 105 130, 145 100, 200 100 C 255 100, 295 130, 295 225 C 295 305, 250 362, 200 362 C 150 362, 105 305, 105 225 Z" fill="#f7cfb8" />
+                <path d="M 105 225 C 105 130, 145 100, 200 100 C 255 100, 295 130, 295 225 C 295 305, 250 362, 200 362 C 150 362, 105 305, 105 225 Z" fill="url(#face-highlight)" />
+              </g>
+
+              <!-- Blush Layer -->
+              <g id="layer-blush" opacity="0.55">
+                <ellipse id="blush-left" cx="142" cy="268" rx="28" ry="18" fill="url(#blush-grad)" />
+                <ellipse id="blush-right" cx="258" cy="268" rx="28" ry="18" fill="url(#blush-grad)" />
+              </g>
+
+              <!-- Eyeshadow Layer -->
+              <g id="layer-eyeshadow"></g>
+
+              <!-- Eyes Layer -->
+              <g id="layer-eyes">
+                <!-- Left Eye -->
+                <g transform="translate(154, 228)">
+                  <ellipse cx="0" cy="0" rx="26" ry="20" fill="#ffffff" stroke="#e2d5d0" stroke-width="1.5" />
+                  <circle id="iris-left" cx="0" cy="1" r="14.5" fill="#7c3aed" />
+                  <circle cx="0" cy="1" r="7" fill="#1e1b4b" />
+                  <circle cx="-5" cy="-5" r="4.5" fill="#ffffff" />
+                  <circle cx="5" cy="6" r="2.2" fill="#ffffff" opacity="0.85" />
+                </g>
+                <!-- Right Eye -->
+                <g transform="translate(246, 228)">
+                  <ellipse cx="0" cy="0" rx="26" ry="20" fill="#ffffff" stroke="#e2d5d0" stroke-width="1.5" />
+                  <circle id="iris-right" cx="0" cy="1" r="14.5" fill="#7c3aed" />
+                  <circle cx="0" cy="1" r="7" fill="#1e1b4b" />
+                  <circle cx="-5" cy="-5" r="4.5" fill="#ffffff" />
+                  <circle cx="5" cy="6" r="2.2" fill="#ffffff" opacity="0.85" />
+                </g>
+              </g>
+
+              <!-- Eyelashes Layer -->
+              <g id="layer-lashes"></g>
+
+              <!-- Eyebrows Layer -->
+              <g id="layer-eyebrows">
+                <path id="brow-left" d="M 126 198 Q 152 183 180 196" fill="none" stroke="#4a2c2a" stroke-width="6" stroke-linecap="round" />
+                <path id="brow-right" d="M 220 196 Q 248 183 274 198" fill="none" stroke="#4a2c2a" stroke-width="6" stroke-linecap="round" />
+              </g>
+
+              <!-- Nose -->
+              <g id="layer-nose">
+                <path d="M 197 254 C 194 266, 194 274, 200 276 C 206 274, 206 266, 203 254" fill="none" stroke="#000" stroke-opacity="0.14" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="200" cy="272" rx="4" ry="2.2" fill="#ffffff" opacity="0.35" />
+              </g>
+
+              <!-- Lips Layer -->
+              <g id="layer-lips">
+                <!-- Upper Lip -->
+                <path id="lip-upper" d="M 172 308 C 180 299, 194 298, 200 304 C 206 298, 220 299, 228 308 C 218 312, 182 312, 172 308 Z" fill="#ec4899" />
+                <!-- Lower Lip -->
+                <path id="lip-lower" d="M 172 308 C 182 329, 218 329, 228 308 C 214 313, 186 313, 172 308 Z" fill="#db2777" />
+                <!-- Center smile line -->
+                <path d="M 174 308 Q 200 315 226 308" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Gloss Highlight -->
+                <g id="lip-gloss">
+                  <ellipse cx="192" cy="317" rx="8" ry="3.5" fill="url(#gloss-grad)" />
+                  <ellipse cx="212" cy="315" rx="4" ry="2.2" fill="url(#gloss-grad)" />
+                </g>
+              </g>
+
+              <!-- Face Decor (Freckles, Hearts, Glitter, Stars) -->
+              <g id="layer-face-decor"></g>
+
+              <!-- Hair Front / Bangs Layer -->
+              <g id="layer-hair-front"></g>
+
+              <!-- Head Accessory (Tiara, Bow) -->
+              <g id="layer-head-acc"></g>
+            </svg>
+          </div>
+          
+          <!-- Cute mirror bottom badge -->
+          <div class="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-pink-500">
+            <span>✨</span>
+            <span id="status-message">Makyajını seçerek hemen başla!</span>
+            <span>✨</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Makeup Vanity Panel -->
+      <section class="lg:col-span-7 bg-white/80 backdrop-blur-md rounded-[2.2rem] p-4 sm:p-6 shadow-xl border-2 border-white">
+        
+        <!-- Category Tabs -->
+        <nav class="flex flex-wrap gap-2 mb-5 pb-3 border-b-2 border-pink-100" id="tabs-nav">
+          <button data-tab="skin" class="tab-btn active flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-md cursor-pointer transition-all">
+            <span>🌸</span><span>Ten</span>
+          </button>
+          <button data-tab="eyes" class="tab-btn flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-pink-50 text-pink-600 hover:bg-pink-100 cursor-pointer transition-all">
+            <span>👁️</span><span>Göz</span>
+          </button>
+          <button data-tab="lips" class="tab-btn flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-pink-50 text-pink-600 hover:bg-pink-100 cursor-pointer transition-all">
+            <span>💄</span><span>Dudak</span>
+          </button>
+          <button data-tab="hair" class="tab-btn flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-pink-50 text-pink-600 hover:bg-pink-100 cursor-pointer transition-all">
+            <span>💇‍♀️</span><span>Saç</span>
+          </button>
+          <button data-tab="accessories" class="tab-btn flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-pink-50 text-pink-600 hover:bg-pink-100 cursor-pointer transition-all">
+            <span>👑</span><span>Aksesuar</span>
+          </button>
+        </nav>
+
+        <!-- Tab Panels Container -->
+        <div class="custom-scroll max-h-[540px] overflow-y-auto pr-1 space-y-6">
+          
+          <!-- TAB: TEN (Skin & Blush) -->
+          <div id="panel-skin" class="tab-panel space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>✨</span> Ten Rengi
+              </h3>
+              <div class="flex flex-wrap gap-3" id="skin-tone-palette"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>🌷</span> Allık Rengi
+              </h3>
+              <div class="flex flex-wrap gap-3" id="blush-color-palette"></div>
+            </div>
+
+            <div class="bg-pink-50/80 p-4 rounded-2xl border border-pink-100">
+              <div class="flex justify-between items-center mb-2">
+                <label for="blush-intensity" class="text-sm font-bold text-pink-700">Allık Yoğunluğu</label>
+                <span id="blush-intensity-val" class="text-xs font-bold bg-white px-2.5 py-1 rounded-full text-pink-600 shadow-sm">%55</span>
+              </div>
+              <input type="range" id="blush-intensity" min="0" max="100" value="55" class="w-full accent-pink-500 cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- TAB: GÖZ (Eyes) -->
+          <div id="panel-eyes" class="tab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>🎨</span> Göz Farı
+              </h3>
+              <div class="flex flex-wrap gap-3" id="eyeshadow-palette"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>💎</span> Göz Rengi
+              </h3>
+              <div class="flex flex-wrap gap-3" id="eye-color-palette"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>🦋</span> Kirpik & Rimel Stili
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="lash-style-options"></div>
+            </div>
+          </div>
+
+          <!-- TAB: DUDAK (Lips) -->
+          <div id="panel-lips" class="tab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>💋</span> Ruj Rengi
+              </h3>
+              <div class="flex flex-wrap gap-3" id="lip-color-palette"></div>
+            </div>
+
+            <div class="bg-pink-50/80 p-4 rounded-2xl border border-pink-100 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-pink-700">✨ Parlak Dudak (Lip Gloss)</h4>
+                <p class="text-xs text-pink-500 font-medium">Dudaklara ışıltılı bir parlaklık ekler.</p>
+              </div>
+              <button id="btn-gloss-toggle" class="px-5 py-2.5 rounded-2xl font-bold text-sm bg-pink-500 text-white shadow-md cursor-pointer transition-all">
+                Açık ✨
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB: SAÇ (Hair) -->
+          <div id="panel-hair" class="tab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>🌈</span> Saç Rengi
+              </h3>
+              <div class="flex flex-wrap gap-3" id="hair-color-palette"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>✂️</span> Saç Modeli
+              </h3>
+              <div class="grid grid-cols-2 gap-3" id="hair-style-options"></div>
+            </div>
+          </div>
+
+          <!-- TAB: AKSESUAR (Accessories) -->
+          <div id="panel-accessories" class="tab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>👑</span> Taç & Saç Süsü
+              </h3>
+              <div class="grid grid-cols-3 gap-2.5" id="head-acc-options"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>💫</span> Küpeler
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="earring-options"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>📿</span> Kolyeler
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="necklace-options"></div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-purple-800 mb-3 flex items-center gap-2">
+                <span>🌟</span> Yüz Süsü (Parıltı / Çil / Kalp)
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="face-decor-options"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Polaroid Snapshot Modal -->
+  <div id="snapshot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-purple-950/45 backdrop-blur-sm p-4">
+    <div class="polaroid-animate bg-white rounded-2xl p-4 sm:p-5 pb-7 max-w-sm w-full shadow-2xl border-4 border-pink-100 relative text-center">
+      <button id="btn-close-modal" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-pink-500 text-white font-bold shadow-lg border-2 border-white flex items-center justify-center cursor-pointer hover:bg-pink-600">
+        ✕
+      </button>
+
+      <!-- Polaroid image preview -->
+      <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-b from-pink-50 to-purple-50 border border-pink-100 mb-4 flex items-center justify-center" id="polaroid-preview">
+        <!-- Cloned SVG inserted here -->
+      </div>
+
+      <h2 class="font-title text-2xl text-pink-500 mb-1">Harika Görünüyorsun!</h2>
+      <div class="flex justify-center gap-1 text-xl mb-4" aria-label="5 yıldız">
+        <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+      </div>
+
+      <div class="flex gap-2 justify-center">
+        <button id="btn-download-png" class="btn-glossy flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-sm shadow-md cursor-pointer">
+          💾 Resmi İndir
+        </button>
+        <button id="btn-close-modal-2" class="btn-glossy py-2.5 px-4 rounded-xl bg-pink-50 text-pink-600 font-bold text-sm border border-pink-200 cursor-pointer">
+          Devam Et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & OPTIONS (All Turkish)
+    // =========================================================================
+    const OPTIONS = {
+      skinTones: [
+        { id: 'porcelain', name: 'Porselen', hex: '#fde4d8' },
+        { id: 'fair', name: 'Açık Ten', hex: '#f7cfb8' },
+        { id: 'warm', name: 'Buğday', hex: '#e8b496' },
+        { id: 'tan', name: 'Bronz', hex: '#d1926f' },
+        { id: 'deep', name: 'Koyu', hex: '#9e6243' },
+      ],
+      blushColors: [
+        { id: 'pink', name: 'Pembe', hex: '#ff6b9d' },
+        { id: 'peach', name: 'Şeftali', hex: '#ff9671' },
+        { id: 'berry', name: 'Böğürtlen', hex: '#d946ef' },
+        { id: 'coral', name: 'Mercan', hex: '#fb7185' },
+        { id: 'rose', name: 'Gül Kurusu', hex: '#e11d48' },
+      ],
+      eyeshadows: [
+        { id: 'none', name: 'Yok', hex: 'transparent' },
+        { id: 'lavender', name: 'Lavanta', hex: '#c084fc' },
+        { id: 'pink', name: 'Şeker Pembe', hex: '#f472b6' },
+        { id: 'gold', name: 'Altın ışıltı', hex: '#fbbf24' },
+        { id: 'sky', name: 'Bebek Mavi', hex: '#60a5fa' },
+        { id: 'mint', name: 'Nane Yeşili', hex: '#34d399' },
+        { id: 'plum', name: 'Mürdüm', hex: '#9333ea' },
+        { id: 'peach', name: 'Şeftali', hex: '#fb923c' },
+      ],
+      eyeColors: [
+        { id: 'purple', name: 'Menekşe', hex: '#7c3aed' },
+        { id: 'blue', name: 'Mavi', hex: '#2563eb' },
+        { id: 'green', name: 'Zümrüt', hex: '#059669' },
+        { id: 'hazel', name: 'Ela', hex: '#b45309' },
+        { id: 'brown', name: 'Kahve', hex: '#5c341d' },
+        { id: 'pink', name: 'Pembe', hex: '#db2777' },
+      ],
+      lashes: [
+        { id: 'natural', name: 'Doğal', icon: '🙂' },
+        { id: 'long', name: 'Uzun', icon: '✨' },
+        { id: 'winged', name: 'Kuyruklu', icon: '😻' },
+        { id: 'glam', name: 'Hacimli', icon: '💖' },
+      ],
+      lipColors: [
+        { id: 'pink', name: 'Barbie Pembe', upper: '#ec4899', lower: '#db2777' },
+        { id: 'red', name: 'Kiraz Kırmızı', upper: '#ef4444', lower: '#dc2626' },
+        { id: 'coral', name: 'Mercan', upper: '#fb7185', lower: '#f43f5e' },
+        { id: 'berry', name: 'Vişne', upper: '#c026d3', lower: '#a21caf' },
+        { id: 'nude', name: 'Şeftali Nude', upper: '#e28876', lower: '#c96f5d' },
+        { id: 'lavender', name: 'Lila Ruj', upper: '#a855f7', lower: '#9333ea' },
+        { id: 'plum', name: 'Böğürtlen', upper: '#86198f', lower: '#701a75' },
+      ],
+      hairColors: [
+        { id: 'brown', name: 'Çikolata', hex: '#5c3324', dark: '#3d1f15' },
+        { id: 'blonde', name: 'Sarı', hex: '#f4c453', dark: '#d49d2a' },
+        { id: 'black', name: 'Siyah', hex: '#27272a', dark: '#09090b' },
+        { id: 'pink', name: 'Pamuk Şeker', hex: '#f472b6', dark: '#db2777' },
+        { id: 'purple', name: 'Lavanta', hex: '#a855f7', dark: '#7e22ce' },
+        { id: 'auburn', name: 'Kızıl', hex: '#c2410c', dark: '#9a3412' },
+        { id: 'blue', name: 'Deniz Kızı', hex: '#38bdf8', dark: '#0284c7' },
+      ],
+      hairStyles: [
+        { id: 'wavy', name: 'Uzun Dalgalı', icon: '🌊' },
+        { id: 'buns', name: 'İkiz Topuz', icon: '🐼' },
+        { id: 'bob', name: 'Küt Kesim', icon: '🎀' },
+        { id: 'ponytail', name: 'At Kuyruğu', icon: '🦄' },
+      ],
+      headAccs: [
+        { id: 'none', name: 'Yok', icon: '🚫' },
+        { id: 'tiara', name: 'Prenses Tacı', icon: '👑' },
+        { id: 'bow', name: 'Büyük Fiyonk', icon: '🎀' },
+      ],
+      earrings: [
+        { id: 'none', name: 'Yok', icon: '🚫' },
+        { id: 'pearl', name: 'İnci', icon: '🤍' },
+        { id: 'heart', name: 'Kalp', icon: '💖' },
+        { id: 'hoop', name: 'Altın Halka', icon: '⭕' },
+      ],
+      necklaces: [
+        { id: 'none', name: 'Yok', icon: '🚫' },
+        { id: 'pearl', name: 'İnci Kolye', icon: '📿' },
+        { id: 'heart', name: 'Kalp Kolye', icon: '💗' },
+        { id: 'star', name: 'Yıldız Kolye', icon: '⭐' },
+      ],
+      faceDecors: [
+        { id: 'none', name: 'Yok', icon: '🚫' },
+        { id: 'freckles', name: 'Sevimli Çil', icon: '🌼' },
+        { id: 'hearts', name: 'Kalpler', icon: '💕' },
+        { id: 'sparkles', name: 'Parıltılar', icon: '✨' },
+      ]
+    };
+
+    // Default state
+    const DEFAULT_STATE = {
+      skinTone: '#f7cfb8',
+      blushColor: '#ff6b9d',
+      blushIntensity: 55,
+      eyeshadow: '#c084fc',
+      eyeColor: '#7c3aed',
+      lashStyle: 'winged',
+      lipColor: OPTIONS.lipColors[0],
+      gloss: true,
+      hairColor: OPTIONS.hairColors[0],
+      hairStyle: 'wavy',
+      headAcc: 'tiara',
+      earring: 'heart',
+      necklace: 'pearl',
+      faceDecor: 'sparkles'
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    // =========================================================================
+    // SPARKLE CLICK EFFECT & STATUS MESSAGE
+    // =========================================================================
+    function burstSparkles(event) {
+      const icons = ['✨', '💖', '⭐', '🌸', '💫'];
+      const x = event ? event.clientX : window.innerWidth / 2;
+      const y = event ? event.clientY : window.innerHeight / 2;
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+        const dist = 30 + Math.random() * 35;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+      }
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById('status-message');
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // SVG RENDERER
+    // =========================================================================
+    function renderCharacter() {
+      // 1. Skin Tone
+      document.getElementById('face-shape').setAttribute('fill', state.skinTone);
+      document.getElementById('ear-left').setAttribute('fill', state.skinTone);
+      document.getElementById('ear-right').setAttribute('fill', state.skinTone);
+      document.getElementById('body-neck').setAttribute('fill', state.skinTone);
+      document.getElementById('body-shoulders').setAttribute('fill', state.skinTone);
+
+      // 2. Blush
+      const blushStops = document.querySelectorAll('#blush-grad stop');
+      blushStops.forEach(s => s.setAttribute('stop-color', state.blushColor));
+      document.getElementById('layer-blush').setAttribute('opacity', (state.blushIntensity / 100).toFixed(2));
+
+      // 3. Eyeshadow
+      const shadowLayer = document.getElementById('layer-eyeshadow');
+      if (state.eyeshadow === 'transparent') {
+        shadowLayer.innerHTML = '';
+      } else {
+        shadowLayer.innerHTML = `
+          <ellipse cx="154" cy="218" rx="34" ry="20" fill="${state.eyeshadow}" opacity="0.55" />
+          <ellipse cx="246" cy="218" rx="34" ry="20" fill="${state.eyeshadow}" opacity="0.55" />
+          <ellipse cx="154" cy="214" rx="22" ry="9" fill="#ffffff" opacity="0.22" />
+          <ellipse cx="246" cy="214" rx="22" ry="9" fill="#ffffff" opacity="0.22" />
+        `;
+      }
+
+      // 4. Eye Color
+      document.getElementById('iris-left').setAttribute('fill', state.eyeColor);
+      document.getElementById('iris-right').setAttribute('fill', state.eyeColor);
+
+      // 5. Eyelashes
+      const lashesLayer = document.getElementById('layer-lashes');
+      if (state.lashStyle === 'natural') {
+        lashesLayer.innerHTML = `
+          <path d="M 128 225 Q 154 205 180 225" fill="none" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 220 225 Q 246 205 272 225" fill="none" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round"/>
+        `;
+      } else if (state.lashStyle === 'long') {
+        lashesLayer.innerHTML = `
+          <path d="M 126 226 Q 154 202 182 226" fill="none" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 130 218 L 122 208 M 142 212 L 138 200 M 156 210 L 156 198 M 170 213 L 175 202" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 218 226 Q 246 202 274 226" fill="none" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 230 213 L 225 202 M 244 210 L 244 198 M 258 212 L 262 200 M 270 218 L 278 208" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else if (state.lashStyle === 'winged') {
+        lashesLayer.innerHTML = `
+          <path d="M 120 214 L 130 223 Q 154 202 182 225" fill="none" stroke="#1e1b4b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 126 219 L 116 208 M 136 214 L 130 202" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 280 214 L 270 223 Q 246 202 218 225" fill="none" stroke="#1e1b4b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 274 219 L 284 208 M 264 214 L 270 202" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else {
+        // glam
+        lashesLayer.innerHTML = `
+          <path d="M 118 212 L 128 225 Q 154 200 183 226" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 124 218 L 112 205 M 134 212 L 124 198 M 148 208 L 145 194 M 162 209 L 166 196 M 174 215 L 181 203" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 282 212 L 272 225 Q 246 200 217 226" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 276 218 L 288 205 M 266 212 L 276 198 M 252 208 L 255 194 M 238 209 L 234 196 M 226 215 L 219 203" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        `;
+      }
+
+      // 6. Eyebrows color matches hair slightly darker
+      document.getElementById('brow-left').setAttribute('stroke', state.hairColor.dark);
+      document.getElementById('brow-right').setAttribute('stroke', state.hairColor.dark);
+
+      // 7. Lips & Gloss
+      document.getElementById('lip-upper').setAttribute('fill', state.lipColor.upper);
+      document.getElementById('lip-lower').setAttribute('fill', state.lipColor.lower);
+      document.getElementById('lip-gloss').style.display = state.gloss ? 'block' : 'none';
+
+      // 8. Hair Back & Front
+      const hc = state.hairColor.hex;
+      const hd = state.hairColor.dark;
+      const hairBack = document.getElementById('layer-hair-back');
+      const hairFront = document.getElementById('layer-hair-front');
+
+      if (state.hairStyle === 'wavy') {
+        hairBack.innerHTML = `
+          <path d="M 78 210 C 65 80, 130 55, 200 55 C 270 55, 335 80, 322 210 C 335 310, 328 380, 305 455 C 275 435, 125 435, 95 455 C 72 380, 65 310, 78 210 Z" fill="${hc}" />
+          <path d="M 92 260 Q 75 340 105 430" fill="none" stroke="${hd}" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+          <path d="M 308 260 Q 325 340 295 430" fill="none" stroke="${hd}" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+        `;
+        hairFront.innerHTML = `
+          <path d="M 102 205 C 102 105, 150 75, 200 75 C 250 75, 298 105, 298 205 C 275 150, 240 135, 200 135 C 160 135, 125 150, 102 205 Z" fill="${hc}" />
+          <path d="M 130 120 Q 175 95 225 110" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.28" />
+        `;
+      } else if (state.hairStyle === 'buns') {
+        hairBack.innerHTML = `
+          <circle cx="96" cy="95" r="46" fill="${hc}" stroke="${hd}" stroke-width="3" />
+          <circle cx="304" cy="95" r="46" fill="${hc}" stroke="${hd}" stroke-width="3" />
+          <path d="M 95 190 C 90 95, 140 68, 200 68 C 260 68, 310 95, 305 190 C 300 220, 100 220, 95 190 Z" fill="${hc}" />
+        `;
+        hairFront.innerHTML = `
+          <path d="M 102 205 C 102 110, 150 78, 200 78 C 250 78, 298 110, 298 205 C 270 155, 245 142, 200 142 C 155 142, 130 155, 102 205 Z" fill="${hc}" />
+          <path d="M 135 122 Q 185 100 235 112" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.28" />
+        `;
+      } else if (state.hairStyle === 'bob') {
+        hairBack.innerHTML = `
+          <path d="M 85 210 C 80 85, 135 60, 200 60 C 265 60, 320 85, 315 210 C 318 285, 308 320, 285 335 L 115 335 C 92 320, 82 285, 85 210 Z" fill="${hc}" />
+        `;
+        hairFront.innerHTML = `
+          <path d="M 98 215 C 98 100, 148 72, 200 72 C 252 72, 302 100, 302 215 C 272 155, 232 140, 200 140 C 168 140, 128 155, 98 215 Z" fill="${hc}" />
+          <path d="M 132 118 Q 180 96 230 108" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.28" />
+        `;
+      } else {
+        // ponytail
+        hairBack.innerHTML = `
+          <path d="M 275 115 C 335 130, 355 210, 335 305 C 315 295, 295 250, 288 185 Z" fill="${hc}" stroke="${hd}" stroke-width="2" />
+          <circle cx="275" cy="118" r="14" fill="#f472b6" />
+          <path d="M 95 200 C 90 95, 140 68, 200 68 C 260 68, 310 95, 305 200 Z" fill="${hc}" />
+        `;
+        hairFront.innerHTML = `
+          <path d="M 102 205 C 102 105, 150 76, 200 76 C 250 76, 298 105, 298 205 C 270 152, 235 138, 200 138 C 165 138, 130 152, 102 205 Z" fill="${hc}" />
+          <path d="M 132 120 Q 180 98 225 108" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.28" />
+        `;
+      }
+
+      // 9. Head Accessory
+      const headAcc = document.getElementById('layer-head-acc');
+      if (state.headAcc === 'tiara') {
+        headAcc.innerHTML = `
+          <g transform="translate(200, 92)">
+            <path d="M -52 14 L -40 -14 L -18 2 L 0 -28 L 18 2 L 40 -14 L 52 14 Z" fill="url(#gold-grad)" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="0" cy="-2" r="6" fill="#ec4899" stroke="#fff" stroke-width="1.5" />
+            <circle cx="-26" cy="4" r="3.5" fill="#a855f7" stroke="#fff" stroke-width="1" />
+            <circle cx="26" cy="4" r="3.5" fill="#a855f7" stroke="#fff" stroke-width="1" />
+          </g>
+        `;
+      } else if (state.headAcc === 'bow') {
+        headAcc.innerHTML = `
+          <g transform="translate(200, 92) rotate(-6)">
+            <path d="M 0 0 C -22 -24, -48 -14, -44 8 C -40 24, -18 18, 0 0 Z" fill="#f472b6" stroke="#db2777" stroke-width="2" />
+            <path d="M 0 0 C 22 -24, 48 -14, 44 8 C 40 24, 18 18, 0 0 Z" fill="#f472b6" stroke="#db2777" stroke-width="2" />
+            <circle cx="0" cy="0" r="10" fill="#fbcfe8" stroke="#db2777" stroke-width="2" />
+          </g>
+        `;
+      } else {
+        headAcc.innerHTML = '';
+      }
+
+      // 10. Earrings
+      const earrings = document.getElementById('layer-earrings');
+      if (state.earring === 'pearl') {
+        earrings.innerHTML = `
+          <circle cx="96" cy="268" r="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+          <circle cx="304" cy="268" r="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+        `;
+      } else if (state.earring === 'heart') {
+        earrings.innerHTML = `
+          <text x="96" y="276" font-size="18" text-anchor="middle">💖</text>
+          <text x="304" y="276" font-size="18" text-anchor="middle">💖</text>
+        `;
+      } else if (state.earring === 'hoop') {
+        earrings.innerHTML = `
+          <circle cx="96" cy="276" r="12" fill="none" stroke="#f59e0b" stroke-width="4" />
+          <circle cx="304" cy="276" r="12" fill="none" stroke="#f59e0b" stroke-width="4" />
+        `;
+      } else {
+        earrings.innerHTML = '';
+      }
+
+      // 11. Necklace
+      const necklace = document.getElementById('layer-necklace');
+      if (state.necklace === 'pearl') {
+        let pearls = '';
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8;
+          const x = 166 + t * 68;
+          const y = 382 + Math.sin(t * Math.PI) * 18;
+          pearls += `<circle cx="${x}" cy="${y}" r="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />`;
+        }
+        necklace.innerHTML = pearls;
+      } else if (state.necklace === 'heart') {
+        necklace.innerHTML = `
+          <path d="M 166 378 Q 200 412 234 378" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+          <text x="200" y="408" font-size="18" text-anchor="middle">💗</text>
+        `;
+      } else if (state.necklace === 'star') {
+        necklace.innerHTML = `
+          <path d="M 166 378 Q 200 412 234 378" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+          <text x="200" y="408" font-size="18" text-anchor="middle">⭐</text>
+        `;
+      } else {
+        necklace.innerHTML = '';
+      }
+
+      // 12. Face Decor
+      const decor = document.getElementById('layer-face-decor');
+      if (state.faceDecor === 'freckles') {
+        decor.innerHTML = `
+          <g fill="#a16207" opacity="0.45">
+            <circle cx="145" cy="264" r="2.2" /><circle cx="155" cy="269" r="2" /><circle cx="136" cy="272" r="2" />
+            <circle cx="255" cy="264" r="2.2" /><circle cx="245" cy="269" r="2" /><circle cx="264" cy="272" r="2" />
+          </g>
+        `;
+      } else if (state.faceDecor === 'hearts') {
+        decor.innerHTML = `
+          <text x="135" y="270" font-size="15" text-anchor="middle">💕</text>
+          <text x="265" y="270" font-size="15" text-anchor="middle">💕</text>
+        `;
+      } else if (state.faceDecor === 'sparkles') {
+        decor.innerHTML = `
+          <text x="136" y="266" font-size="16" text-anchor="middle">✨</text>
+          <text x="264" y="266" font-size="16" text-anchor="middle">✨</text>
+        `;
+      } else {
+        decor.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // BUILD UI CONTROLS
+    // =========================================================================
+    function createColorSwatch(hex, title, isActive, onClick) {
+      const btn = document.createElement('button');
+      btn.title = title;
+      btn.className = `btn-glossy w-11 h-11 rounded-full cursor-pointer shadow-md border-4 transition-all ${
+        isActive ? 'border-purple-500 ring-2 ring-pink-300 scale-110' : 'border-white hover:scale-105'
+      }`;
+      if (hex === 'transparent') {
+        btn.style.background = '#fff';
+        btn.innerHTML = '<span class="text-pink-400 font-bold text-xs">Yok</span>';
+      } else {
+        btn.style.backgroundColor = hex;
+      }
+      btn.addEventListener('click', (e) => {
+        burstSparkles(e);
+        onClick();
+      });
+      return btn;
+    }
+
+    function createOptionCard(label, icon, isActive, onClick) {
+      const btn = document.createElement('button');
+      btn.className = `btn-glossy flex flex-col items-center justify-center gap-1 p-3 rounded-2xl border-2 cursor-pointer font-bold text-xs transition-all ${
+        isActive
+          ? 'bg-gradient-to-br from-pink-100 to-purple-100 border-pink-400 text-purple-900 shadow-md'
+          : 'bg-white border-pink-100 text-purple-700 hover:border-pink-300'
+      }`;
+      btn.innerHTML = `<span class="text-2xl">${icon}</span><span>${label}</span>`;
+      btn.addEventListener('click', (e) => {
+        burstSparkles(e);
+        onClick();
+      });
+      return btn;
+    }
+
+    function renderControls() {
+      // Skin tones
+      const skinEl = document.getElementById('skin-tone-palette');
+      skinEl.innerHTML = '';
+      OPTIONS.skinTones.forEach(t => {
+        skinEl.appendChild(createColorSwatch(t.hex, t.name, state.skinTone === t.hex, () => {
+          state.skinTone = t.hex;
+          setStatus(`Ten rengi: ${t.name}`);
+          renderAll();
+        }));
+      });
+
+      // Blush colors
+      const blushEl = document.getElementById('blush-color-palette');
+      blushEl.innerHTML = '';
+      OPTIONS.blushColors.forEach(c => {
+        blushEl.appendChild(createColorSwatch(c.hex, c.name, state.blushColor === c.hex, () => {
+          state.blushColor = c.hex;
+          setStatus(`Allık: ${c.name}`);
+          renderAll();
+        }));
+      });
+
+      // Blush slider
+      document.getElementById('blush-intensity').value = state.blushIntensity;
+      document.getElementById('blush-intensity-val').textContent = `%${state.blushIntensity}`;
+
+      // Eyeshadows
+      const eyeShEl = document.getElementById('eyeshadow-palette');
+      eyeShEl.innerHTML = '';
+      OPTIONS.eyeshadows.forEach(e => {
+        eyeShEl.appendChild(createColorSwatch(e.hex, e.name, state.eyeshadow === e.hex, () => {
+          state.eyeshadow = e.hex;
+          setStatus(`Göz farı: ${e.name}`);
+          renderAll();
+        }));
+      });
+
+      // Eye colors
+      const eyeCEl = document.getElementById('eye-color-palette');
+      eyeCEl.innerHTML = '';
+      OPTIONS.eyeColors.forEach(e => {
+        eyeCEl.appendChild(createColorSwatch(e.hex, e.name, state.eyeColor === e.hex, () => {
+          state.eyeColor = e.hex;
+          setStatus(`Göz rengi: ${e.name}`);
+          renderAll();
+        }));
+      });
+
+      // Lash styles
+      const lashEl = document.getElementById('lash-style-options');
+      lashEl.innerHTML = '';
+      OPTIONS.lashes.forEach(l => {
+        lashEl.appendChild(createOptionCard(l.name, l.icon, state.lashStyle === l.id, () => {
+          state.lashStyle = l.id;
+          setStatus(`Kirpik: ${l.name}`);
+          renderAll();
+        }));
+      });
+
+      // Lip colors
+      const lipEl = document.getElementById('lip-color-palette');
+      lipEl.innerHTML = '';
+      OPTIONS.lipColors.forEach(l => {
+        lipEl.appendChild(createColorSwatch(l.upper, l.name, state.lipColor.id === l.id, () => {
+          state.lipColor = l;
+          setStatus(`Ruj: ${l.name}`);
+          renderAll();
+        }));
+      });
+
+      // Gloss button
+      const glossBtn = document.getElementById('btn-gloss-toggle');
+      if (state.gloss) {
+        glossBtn.textContent = 'Açık ✨';
+        glossBtn.className = 'px-5 py-2.5 rounded-2xl font-bold text-sm bg-pink-500 text-white shadow-md cursor-pointer transition-all';
+      } else {
+        glossBtn.textContent = 'Kapalı';
+        glossBtn.className = 'px-5 py-2.5 rounded-2xl font-bold text-sm bg-white text-pink-500 border-2 border-pink-200 shadow-sm cursor-pointer transition-all';
+      }
+
+      // Hair colors
+      const hairCEl = document.getElementById('hair-color-palette');
+      hairCEl.innerHTML = '';
+      OPTIONS.hairColors.forEach(h => {
+        hairCEl.appendChild(createColorSwatch(h.hex, h.name, state.hairColor.id === h.id, () => {
+          state.hairColor = h;
+          setStatus(`Saç rengi: ${h.name}`);
+          renderAll();
+        }));
+      });
+
+      // Hair styles
+      const hairSEl = document.getElementById('hair-style-options');
+      hairSEl.innerHTML = '';
+      OPTIONS.hairStyles.forEach(s => {
+        hairSEl.appendChild(createOptionCard(s.name, s.icon, state.hairStyle === s.id, () => {
+          state.hairStyle = s.id;
+          setStatus(`Saç modeli: ${s.name}`);
+          renderAll();
+        }));
+      });
+
+      // Head accessories
+      const headEl = document.getElementById('head-acc-options');
+      headEl.innerHTML = '';
+      OPTIONS.headAccs.forEach(a => {
+        headEl.appendChild(createOptionCard(a.name, a.icon, state.headAcc === a.id, () => {
+          state.headAcc = a.id;
+          setStatus(`Saç aksesuarı: ${a.name}`);
+          renderAll();
+        }));
+      });
+
+      // Earrings
+      const earEl = document.getElementById('earring-options');
+      earEl.innerHTML = '';
+      OPTIONS.earrings.forEach(a => {
+        earEl.appendChild(createOptionCard(a.name, a.icon, state.earring === a.id, () => {
+          state.earring = a.id;
+          setStatus(`Küpe: ${a.name}`);
+          renderAll();
+        }));
+      });
+
+      // Necklaces
+      const neckEl = document.getElementById('necklace-options');
+      neckEl.innerHTML = '';
+      OPTIONS.necklaces.forEach(a => {
+        neckEl.appendChild(createOptionCard(a.name, a.icon, state.necklace === a.id, () => {
+          state.necklace = a.id;
+          setStatus(`Kolye: ${a.name}`);
+          renderAll();
+        }));
+      });
+
+      // Face Decor
+      const decorEl = document.getElementById('face-decor-options');
+      decorEl.innerHTML = '';
+      OPTIONS.faceDecors.forEach(a => {
+        decorEl.appendChild(createOptionCard(a.name, a.icon, state.faceDecor === a.id, () => {
+          state.faceDecor = a.id;
+          setStatus(`Yüz süsü: ${a.name}`);
+          renderAll();
+        }));
+      });
+    }
+
+    function renderAll() {
+      renderCharacter();
+      renderControls();
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    // Tabs switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-pink-50 text-pink-600 hover:bg-pink-100 cursor-pointer transition-all';
+        });
+        btn.className = 'tab-btn active flex-1 min-w-[78px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-pink-500 to-fuchsia-500 text-white shadow-md cursor-pointer transition-all';
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
+
+    // Blush intensity slider
+    document.getElementById('blush-intensity').addEventListener('input', (e) => {
+      state.blushIntensity = Number(e.target.value);
+      document.getElementById('blush-intensity-val').textContent = `%${state.blushIntensity}`;
+      renderCharacter();
+    });
+
+    // Gloss toggle
+    document.getElementById('btn-gloss-toggle').addEventListener('click', (e) => {
+      burstSparkles(e);
+      state.gloss = !state.gloss;
+      setStatus(state.gloss ? 'Dudak parlatıcısı sürüldü! ✨' : 'Mat ruj görünümü seçildi.');
+      renderAll();
+    });
+
+    // Randomize (Sürpriz Yap)
+    document.getElementById('btn-randomize').addEventListener('click', (e) => {
+      burstSparkles(e);
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      state = {
+        skinTone: pick(OPTIONS.skinTones).hex,
+        blushColor: pick(OPTIONS.blushColors).hex,
+        blushIntensity: Math.floor(35 + Math.random() * 55),
+        eyeshadow: pick(OPTIONS.eyeshadows).hex,
+        eyeColor: pick(OPTIONS.eyeColors).hex,
+        lashStyle: pick(OPTIONS.lashes).id,
+        lipColor: pick(OPTIONS.lipColors),
+        gloss: Math.random() > 0.3,
+        hairColor: pick(OPTIONS.hairColors),
+        hairStyle: pick(OPTIONS.hairStyles).id,
+        headAcc: pick(OPTIONS.headAccs).id,
+        earring: pick(OPTIONS.earrings).id,
+        necklace: pick(OPTIONS.necklaces).id,
+        faceDecor: pick(OPTIONS.faceDecors).id
+      };
+      setStatus('Sürpriz görünüm hazır! Harika oldu! 🎲');
+      renderAll();
+    });
+
+    // Reset (Temizle)
+    document.getElementById('btn-reset').addEventListener('click', (e) => {
+      burstSparkles(e);
+      state = {
+        ...DEFAULT_STATE,
+        eyeshadow: 'transparent',
+        headAcc: 'none',
+        earring: 'none',
+        necklace: 'none',
+        faceDecor: 'none',
+        blushIntensity: 20,
+        gloss: false
+      };
+      setStatus('Yüz temizlendi, yeniden başlayabilirsin! 🧼');
+      renderAll();
+    });
+
+    // Snapshot / Polaroid Modal
+    const modal = document.getElementById('snapshot-modal');
+    document.getElementById('btn-snapshot').addEventListener('click', (e) => {
+      burstSparkles(e);
+      const svgOriginal = document.getElementById('character-svg');
+      const clone = svgOriginal.cloneNode(true);
+      clone.removeAttribute('id');
+      const preview = document.getElementById('polaroid-preview');
+      preview.innerHTML = '';
+      preview.appendChild(clone);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-close-modal-2').addEventListener('click', closeModal);
+
+    // Download SVG as PNG
+    document.getElementById('btn-download-png').addEventListener('click', () => {
+      try {
+        const svgEl = document.getElementById('character-svg');
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 800;
+          canvas.height = 1000;
+          const ctx = canvas.getContext('2d');
+
+          // Background gradient
+          const grad = ctx.createLinearGradient(0, 0, 800, 1000);
+          grad.addColorStop(0, '#ffe4ec');
+          grad.addColorStop(1, '#f3e8ff');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 800, 1000);
+
+          ctx.drawImage(img, 0, 0, 800, 1000);
+          URL.revokeObjectURL(url);
+
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = 'benim-makyajim.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        };
+        img.src = url;
+      } catch (err) {
+        setStatus('Resim indirilirken bir sorun oluştu.');
+      }
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
